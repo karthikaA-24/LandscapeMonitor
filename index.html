@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Competitive Monitoring — Demo</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar card">
+    <div class="brand"><span class="dot"></span> Competitive Monitor</div>
+
+    <div class="section">
+      <label>Competitor name</label>
+      <input id="compName" type="text" placeholder="Acme Inc" />
+      <label style="margin-top:8px">Competitor URL (optional)</label>
+      <input id="compUrl" type="text" placeholder="https://example.com" />
+      <div style="display:flex; gap:8px; margin-top:10px;">
+        <button class="btn" id="addCompBtn">Add competitor</button>
+        <button class="btn ghost" id="clearBtn">Clear data</button>
+      </div>
+    </div>
+
+    <div class="section">
+      <label>Monitoring frequency (seconds)</label>
+      <input id="freqInput" type="number" min="5" value="10" />
+      <div style="display:flex; gap:8px; margin-top:10px;">
+        <button class="btn" id="startBtn">Start</button>
+        <button class="btn ghost" id="stopBtn">Stop</button>
+      </div>
+      <div class="muted-sm" style="margin-top:8px">Note: Browser can only poll while page is open. For real scraping use a backend (CORS limits apply).</div>
+    </div>
+
+    <div class="section">
+      <label>Competitors</label>
+      <div class="competitor-list" id="competitorList"></div>
+    </div>
+
+    <div style="margin-top:auto" class="muted-sm">
+      Demo app • Notifications: <button class="btn ghost" id="notifyPermBtn">Request Permission</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="top-row">
+      <div class="card" style="flex:1">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div>
+            <div style="font-size:14px;color:var(--muted)">Overview</div>
+            <div style="font-size:22px;font-weight:700">Competitive Activity</div>
+          </div>
+          <div class="kpi">
+            <div style="text-align:right">
+              <div class="value" id="totalCount">0</div>
+              <div class="label">Total updates</div>
+            </div>
+            <div style="width:18px"></div>
+            <div style="text-align:right">
+              <div class="value" id="activeComps">0</div>
+              <div class="label">Monitored comps</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="width:360px">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <div style="font-weight:700">Alerts</div>
+          <div class="muted-sm" id="lastAlert">No alerts</div>
+        </div>
+        <div style="margin-top:8px" id="alertLog"></div>
+      </div>
+    </div>
+
+    <div class="feed">
+      <div class="feed-left">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <h3 style="margin:0">Live Feed</h3>
+          <div class="muted-sm">Realtime updates (simulated)</div>
+        </div>
+
+        <div style="margin-top:12px" class="updates card" id="updatesList"></div>
+      </div>
+
+      <aside class="feed-right">
+        <div class="card right-section">
+          <div><strong>Category distribution</strong></div>
+          <canvas id="barChart"></canvas>
+          <div class="notice">Counts by category</div>
+        </div>
+
+        <div class="card right-section">
+          <div><strong>Activity over time</strong></div>
+          <canvas id="lineChart"></canvas>
+          <div class="notice">Number of updates in recent window</div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong>Controls</strong>
+            <div class="muted-sm">Manual</div>
+          </div>
+          <div style="margin-top:10px; display:flex; gap:8px;">
+            <button class="btn" id="genBtn">Generate update</button>
+            <button class="btn ghost" id="screenshotBtn">Export JSON</button>
+          </div>
+          <div style="margin-top:8px" class="muted-sm">Export or generate simulated items for demo.</div>
+        </div>
+      </aside>
+    </div>
+
+    <footer class="muted-sm">Tip: Add a competitor and press Start. To make it production-grade wire a backend crawler and remove CORS limits.</footer>
+  </main>
+</div>
+
+<script src="j.js"></script>
+</body>
+</html>
+
+
